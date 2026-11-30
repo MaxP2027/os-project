@@ -204,14 +204,6 @@ h1 em {
 .intro-copy p {
   margin-bottom: 15px;
 }
-.text-link {
-  font-size: 12px;
-  text-decoration: none;
-  color: var(--turquoise);
-}
-.text-link span {
-  padding-left: 15px;
-}
 .workspace {
   display: grid;
   grid-template-columns: 340px minmax(0, 1fr);
@@ -924,6 +916,7 @@ p.field-error {
 }
 .results-section {
   margin-top: 36px;
+  padding-bottom: 32px;
 }
 .results-top {
   display: flex;
@@ -1041,65 +1034,6 @@ td:first-child {
 .table-status.running {
   color: var(--copper);
 }
-.guide {
-  display: grid;
-  grid-template-columns: 1.25fr repeat(3, 1fr);
-  gap: 32px;
-  margin: 50px 0 48px;
-  padding-top: 30px;
-  border-top: 1px solid var(--line);
-}
-.guide h2 {
-  font-size: 22px;
-  margin: 12px 0;
-}
-.guide p {
-  font-size: 13.75px;
-  line-height: 1.9;
-  color: var(--muted);
-  max-width: 245px;
-  margin-bottom: 0;
-}
-.guide article {
-  border-left: 1px solid var(--line);
-  padding-left: 25px;
-}
-.guide-index {
-  font: 10px var(--mono);
-  color: var(--copper);
-}
-.guide h3 {
-  font: 500 15px var(--display);
-  margin: 13px 0 9px;
-}
-.guide-tag {
-  display: block;
-  font: 7px var(--mono);
-  letter-spacing: 1.2px;
-  color: var(--copper);
-  margin-top: 18px;
-}
-.site-footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  border-top: 1px solid var(--line);
-  padding: 23px 0 30px;
-  color: var(--muted);
-  font: 8px var(--mono);
-  letter-spacing: 0.5px;
-}
-.footer-brand {
-  color: var(--copper);
-  font-weight: 500;
-}
-.footer-brand > span {
-  color: var(--muted);
-  font-weight: 400;
-  margin-left: 10px;
-  letter-spacing: 0;
-}
 .sr-only {
   position: absolute;
   width: 1px;
@@ -1175,12 +1109,6 @@ td:first-child {
   .heading-note {
     font-size: 7px;
   }
-  .guide {
-    gap: 20px;
-  }
-  .guide article {
-    padding-left: 18px;
-  }
   fieldset {
     padding-inline: 20px;
   }
@@ -1246,19 +1174,6 @@ td:first-child {
   }
   .brand-tag {
     display: none;
-  }
-  .guide {
-    grid-template-columns: repeat(3, 1fr);
-  }
-  .guide > div {
-    grid-column: 1/-1;
-  }
-  .guide > div p {
-    max-width: none;
-  }
-  .guide article:first-of-type {
-    padding-left: 0;
-    border-left: 0;
   }
   .intro {
     padding-top: 38px;
@@ -1370,9 +1285,6 @@ td:first-child {
   .results-top > p {
     font-size: 12.5px;
   }
-  .site-footer > span:last-child {
-    display: none;
-  }
 }
 @media (max-width: 520px) {
   .shell {
@@ -1398,9 +1310,6 @@ td:first-child {
   .intro-copy p {
     margin-bottom: 9px;
     max-width: 310px;
-  }
-  .intro-copy .text-link {
-    font-size: 11px;
   }
   h1 {
     font-size: 48px;
@@ -1566,34 +1475,6 @@ td:first-child {
   }
   .metric-card div > span {
     font-size: 8px;
-  }
-  .guide {
-    grid-template-columns: 1fr;
-    gap: 24px;
-    margin-top: 32px;
-  }
-  .guide article {
-    padding-left: 16px !important;
-    border-left: 1px solid var(--line) !important;
-  }
-  .guide article p {
-    max-width: none;
-  }
-  .guide-tag {
-    margin-top: 10px;
-  }
-  .guide h3 {
-    margin-top: 6px;
-  }
-  .guide h2 {
-    font-size: 21px;
-  }
-  .site-footer {
-    font-size: 7px;
-    padding-bottom: 24px;
-  }
-  .footer-brand > span {
-    margin-left: 4px;
   }
   .cpu-stage .process-stack {
     max-height: 165px;
