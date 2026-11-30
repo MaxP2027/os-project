@@ -2,7 +2,14 @@
 (function () {
   'use strict';
   const $ = (id) => document.getElementById(id);
-  const palette = ['#30c9c0', '#dfa574', '#b6a0d4', '#a8c781', '#e1b964', '#dc9392'];
+  const palette = [
+    'var(--process-1)',
+    'var(--process-2)',
+    'var(--process-3)',
+    'var(--process-4)',
+    'var(--process-5)',
+    'var(--process-6)',
+  ];
   const descriptions = {
     fcfs: [
       'FIRST COME FIRST SERVE',

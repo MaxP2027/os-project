@@ -33,7 +33,7 @@ Expected URL after a successful deployment: `https://maxp2027.github.io/os-proje
 
 ```text
 index.html                    Accessible page structure
-styles.css                    Responsive umber/ochre/turquoise design
+styles.css                    Responsive black, white, and lime design
 scheduler.js                  Pure validation, scheduling, and snapshot lookup
 app.js                        Forms, application state, rendering, and playback
 .nojekyll                     Static delivery marker
