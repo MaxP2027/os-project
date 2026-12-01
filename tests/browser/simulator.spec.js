@@ -14,7 +14,7 @@ test('loads at a GitHub Pages subpath without errors or horizontal overflow', as
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
   await page.reload();
-  await expect(page.getByRole('heading', { name: 'Scheduling, made visible.' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'CPU Scheduling', exact: true })).toBeVisible();
   await expect(page.locator('.process-row')).toHaveCount(3);
   await expect(page.locator('#clock')).toHaveText('00');
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(
