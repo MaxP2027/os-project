@@ -642,10 +642,6 @@ p.field-error {
 .cpu.active .chip-icon {
   color: var(--accent);
 }
-.cpu-top {
-  font: 6px var(--mono);
-  letter-spacing: 0.9px;
-}
 .chip-icon {
   width: 34px;
   height: 34px;
@@ -1062,9 +1058,6 @@ td:first-child {
   .cpu {
     min-height: 165px;
   }
-  .cpu-top {
-    font-size: 5px;
-  }
   .connection span {
     font-size: 5px;
   }
@@ -1118,10 +1111,6 @@ td:first-child {
   }
   .connection span {
     display: none;
-  }
-  .cpu-top {
-    font-size: 4.5px;
-    letter-spacing: 0.3px;
   }
   .cpu #cpu-detail {
     font-size: 7px;
@@ -1190,9 +1179,6 @@ td:first-child {
   }
   .cpu {
     min-height: 177px;
-  }
-  .cpu-top {
-    font-size: 6px;
   }
   .cpu #cpu-detail {
     font-size: 8px;
@@ -1263,10 +1249,6 @@ td:first-child {
   .cpu {
     min-height: 170px;
     padding-inline: 8px;
-  }
-  .cpu-top {
-    font-size: 4.5px;
-    letter-spacing: 0.5px;
   }
   .cpu #cpu-detail {
     font-size: 7px;
