@@ -234,11 +234,19 @@
             <span>AVG. WAITING TIME</span>
             <div><strong id="avg-waiting">—</strong><span>time units</span></div>
             <p>Time spent waiting for the CPU</p>
+            <p class="metric-formula">
+              Waiting time = turnaround time − burst time<br />
+              Average waiting time = total waiting time ÷ number of processes
+            </p>
           </div>
           <div class="metric-card">
             <span>AVG. TURNAROUND</span>
             <div><strong id="avg-turnaround">—</strong><span>time units</span></div>
             <p>From arrival to completion</p>
+            <p class="metric-formula">
+              Turnaround time = completion time − arrival time<br />
+              Average turnaround time = total turnaround time ÷ number of processes
+            </p>
           </div>
           <div class="metric-card">
             <span>PROCESSES COMPLETED</span>

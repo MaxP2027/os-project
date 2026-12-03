@@ -953,6 +953,10 @@ p.field-error {
   color: var(--muted);
   margin: 0;
 }
+.metric-card .metric-formula {
+  grid-column: 1 / -1;
+  margin-top: 8px;
+}
 .completion-track {
   height: 3px;
   background: var(--line);
