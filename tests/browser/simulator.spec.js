@@ -120,6 +120,34 @@ test('run again starts at zero without old timeline blocks', async ({ page }) =>
   await expect(page.locator('#completed-count')).toHaveText('0');
   await page.getByRole('button', { name: 'Pause', exact: true }).click();
 });
+test('steps backward from completion and restores the timeline and CPU state', async ({ page }) => {
+  const back = page.getByRole('button', { name: 'Step backward one time unit' });
+  await expect(back).toBeDisabled();
+  await page.getByRole('button', { name: 'Round Robin', exact: true }).click();
+  await finishByStepping(page);
+  await expect(page.locator('.gantt-block')).toHaveCount(6);
+
+  await back.click();
+  await expect(page.locator('#clock')).toHaveText('08');
+  await expect(page.locator('#run-status')).toHaveText('Paused');
+  await expect(page.locator('#cpu-process')).toHaveText('P1');
+  await expect(page.locator('#completed-count')).toHaveText('2');
+  await expect(page.locator('#avg-waiting')).toHaveText('—');
+  await expect(page.locator('.gantt-block')).toHaveCount(5);
+  await expect(page.locator('.gantt-end')).toHaveText('8');
+
+  await finishByStepping(page, 1);
+  await expect(page.locator('#run-status')).toHaveText('Complete');
+  await expect(page.locator('#avg-waiting')).toHaveText('3.33');
+  await expect(page.locator('.gantt-block')).toHaveCount(6);
+  for (let i = 0; i < 9; i++) await back.click();
+  await expect(back).toBeDisabled();
+  await expect(page.locator('#clock')).toHaveText('00');
+  await expect(page.locator('#cpu-process')).toHaveText('P1');
+  await expect(page.locator('#completed-count')).toHaveText('0');
+  await expect(page.locator('.gantt-block')).toHaveCount(0);
+  await expect(page.locator('.timeline-placeholder')).toBeVisible();
+});
 test('reduced motion and keyboard operation remain functional', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.getByRole('button', { name: 'SJF', exact: true }).focus();

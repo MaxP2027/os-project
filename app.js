@@ -184,7 +184,6 @@
       node.getAnimations().forEach((animation) => animation.cancel());
       node.remove();
     });
-    previousSnapshot = null;
   }
   function transfer(id, fromSelector, toSelector) {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -218,6 +217,7 @@
     lastRunning = null;
     clearTimeline();
     clearTransfers();
+    previousSnapshot = null;
     $('configuration-fields').disabled = true;
     $('lock-message').hidden = false;
     return true;
@@ -248,6 +248,7 @@
     lastRunning = null;
     clearTimeline();
     clearTransfers();
+    previousSnapshot = null;
     clearErrors();
     $('configuration-fields').disabled = false;
     $('lock-message').hidden = true;
@@ -268,6 +269,7 @@
   }
   function renderTimeline() {
     if (!result || time === 0) {
+      if (timelineBlocks.length) clearTimeline();
       if (!$('timeline').firstChild) {
         const placeholder = element('div', 'timeline-placeholder');
         placeholder.append(
@@ -294,6 +296,9 @@
       $('timeline').replaceChildren(track);
     }
     const scale = Math.max(5, Math.min(72, ($('timeline').clientWidth - 5) / result.totalTime));
+    while (timelineBlocks.length && result.intervals[timelineBlocks.length - 1].start >= time) {
+      timelineBlocks.pop().remove();
+    }
     let i = timelineBlocks.length;
     while (i < result.intervals.length && result.intervals[i].start < time) {
       const interval = result.intervals[i];
@@ -304,13 +309,14 @@
         interval.id || 'Idle',
       );
       if (interval.id) block.style.setProperty('--process-color', color(interval.id));
-      block.append(
-        element('span', 'gantt-time', interval.start),
-        element('span', 'gantt-time gantt-end'),
-      );
+      block.append(element('span', 'gantt-time', interval.start));
       track.append(block);
       timelineBlocks.push(block);
       i++;
+    }
+    const lastBlock = timelineBlocks.at(-1);
+    if (!lastBlock.querySelector('.gantt-end')) {
+      lastBlock.append(element('span', 'gantt-time gantt-end'));
     }
     timelineBlocks.forEach((block, index) => {
       const interval = result.intervals[index];
@@ -383,18 +389,22 @@
   function render() {
     const snapshot = result ? Scheduler.snapshotAt(result, time) : null;
     if (snapshot && (!previousSnapshot || snapshot.time !== previousSnapshot.time)) {
-      for (const id of snapshot.completed) {
-        if (!previousSnapshot?.completed.includes(id)) transfer(id, '.cpu', '.completed-area');
+      const rewinding = previousSnapshot && snapshot.time < previousSnapshot.time;
+      const earlier = rewinding ? snapshot : previousSnapshot;
+      const later = rewinding ? previousSnapshot : snapshot;
+      const animate = (id, from, to) => transfer(id, rewinding ? to : from, rewinding ? from : to);
+      for (const id of later.completed) {
+        if (!earlier?.completed.includes(id)) animate(id, '.cpu', '.completed-area');
       }
       if (
-        previousSnapshot?.running &&
-        previousSnapshot.running !== snapshot.running &&
-        !snapshot.completed.includes(previousSnapshot.running)
+        earlier?.running &&
+        earlier.running !== later.running &&
+        !later.completed.includes(earlier.running)
       ) {
-        transfer(previousSnapshot.running, '.cpu', '.queue-area');
+        animate(earlier.running, '.cpu', '.queue-area');
       }
-      if (snapshot.running && snapshot.running !== previousSnapshot?.running)
-        transfer(snapshot.running, '.queue-area', '.cpu');
+      if (later.running && later.running !== earlier?.running)
+        animate(later.running, '.queue-area', '.cpu');
       previousSnapshot = snapshot;
     }
     const ready = snapshot?.ready || [];
@@ -471,6 +481,7 @@
     playbackIcon.setAttribute('aria-hidden', 'true');
     $('start').replaceChildren(playbackIcon, document.createTextNode(` ${startLabels[phase]}`));
     $('step').disabled = phase === 'complete';
+    $('step-back').disabled = time === 0;
     const validBurst = config().reduce(
       (sum, p) => sum + (Number.isFinite(p.burstTime) ? p.burstTime : 0),
       0,
@@ -483,7 +494,7 @@
         : phase === 'complete'
           ? 'All processes have finished. Explore the results below.'
           : phase === 'paused'
-            ? 'Time is on hold. Step through or resume when you’re ready.'
+            ? 'Time is on hold. Step forward, go back, or resume when you’re ready.'
             : running
               ? `${running} is using the CPU. Every other ready process waits its turn.`
               : 'No process is ready yet. The clock keeps moving.';
@@ -545,6 +556,15 @@
     advance();
     if (phase !== 'complete')
       announce(`Stepped to time ${time}. ${$('cpu-process').textContent} on CPU.`);
+  });
+  $('step-back').addEventListener('click', () => {
+    if (time === 0) return;
+    stopTimer();
+    clearTransfers();
+    phase = 'paused';
+    time -= 1;
+    render();
+    announce(`Stepped back to time ${time}. ${$('cpu-process').textContent} on CPU.`);
   });
   $('reset').addEventListener('click', reset);
   $('speed').addEventListener('change', () => {
